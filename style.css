@@ -1,0 +1,712 @@
+/* ============================= */
+/* RESET */
+/* ============================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+
+    font-family: "Fredoka", sans-serif;
+
+    background:
+        radial-gradient(circle at top left, #ffd6e7, transparent 35%),
+        radial-gradient(circle at bottom right, #d7e9ff, transparent 35%),
+        linear-gradient(135deg, #fff5fa, #eef6ff);
+
+    color: #25253a;
+}
+
+
+/* ============================= */
+/* BACKGROUND */
+/* ============================= */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(5px);
+    opacity: 0.45;
+    animation: floatBlob 8s ease-in-out infinite;
+}
+
+.blob-1 {
+    width: 350px;
+    height: 350px;
+    background: #ffc4da;
+    top: -120px;
+    left: -100px;
+}
+
+.blob-2 {
+    width: 300px;
+    height: 300px;
+    background: #c7ddff;
+    right: -100px;
+    top: 30%;
+    animation-delay: 2s;
+}
+
+.blob-3 {
+    width: 250px;
+    height: 250px;
+    background: #ffe3a8;
+    bottom: -100px;
+    left: 25%;
+    animation-delay: 4s;
+}
+
+@keyframes floatBlob {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(30px, -30px) scale(1.08);
+    }
+}
+
+
+/* ============================= */
+/* FLOATING HEARTS */
+/* ============================= */
+
+#hearts-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -40px;
+
+    font-size: 20px;
+
+    animation:
+        floatHeart linear forwards;
+
+    opacity: 0;
+}
+
+@keyframes floatHeart {
+
+    0% {
+        transform:
+            translateY(0)
+            rotate(0deg)
+            scale(0.7);
+
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+    }
+
+    90% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform:
+            translateY(-110vh)
+            rotate(360deg)
+            scale(1.2);
+
+        opacity: 0;
+    }
+}
+
+
+/* ============================= */
+/* MAIN APP */
+/* ============================= */
+
+.app {
+    position: relative;
+    z-index: 5;
+
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+
+/* ============================= */
+/* SCREEN */
+/* ============================= */
+
+.screen {
+    display: none;
+
+    width: min(620px, 100%);
+
+    padding: 45px 35px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.82);
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 25px 70px rgba(70, 70, 100, 0.15);
+
+    backdrop-filter: blur(20px);
+
+    animation: screenIn 0.5s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes screenIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ============================= */
+/* TEXT */
+/* ============================= */
+
+.small-label {
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    color: #ec5d91;
+
+    margin-bottom: 14px;
+}
+
+.question-number {
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    color: #9292a7;
+
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 64px);
+
+    line-height: 1;
+
+    margin-bottom: 22px;
+}
+
+h1 span,
+h2 span {
+    color: #ec5d91;
+}
+
+h2 {
+    font-size: clamp(28px, 5vw, 42px);
+
+    line-height: 1.15;
+
+    margin-bottom: 18px;
+}
+
+.subtitle {
+    color: #77778d;
+
+    font-size: 17px;
+
+    line-height: 1.6;
+
+    margin-bottom: 30px;
+}
+
+.tiny-text {
+    margin-top: 20px;
+
+    font-size: 12px;
+
+    color: #aaaabc;
+}
+
+.reaction {
+    min-height: 24px;
+
+    margin-top: 20px;
+
+    color: #ec5d91;
+
+    font-weight: 600;
+
+    animation: reactionIn 0.3s ease;
+}
+
+@keyframes reactionIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ============================= */
+/* EMOJIS */
+/* ============================= */
+
+.emoji-big {
+    font-size: 75px;
+
+    margin-bottom: 20px;
+
+    animation:
+        emojiFloat 3s ease-in-out infinite;
+}
+
+@keyframes emojiFloat {
+
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(3deg);
+    }
+}
+
+.loading-emoji {
+    font-size: 70px;
+
+    margin-bottom: 20px;
+
+    animation: loadingSpin 2s linear infinite;
+}
+
+@keyframes loadingSpin {
+
+    0% {
+        transform: rotate(0);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ============================= */
+/* BUTTONS */
+/* ============================= */
+
+button {
+    border: none;
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+.primary-btn,
+.confess-btn {
+    padding: 16px 28px;
+
+    border-radius: 15px;
+
+    color: white;
+
+    background: #ec5d91;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    box-shadow:
+        0 10px 25px rgba(236, 93, 145, 0.25);
+}
+
+.primary-btn:hover,
+.confess-btn:hover {
+    background: #e44881;
+
+    box-shadow:
+        0 15px 30px rgba(236, 93, 145, 0.35);
+}
+
+.secondary-btn {
+    padding: 15px 25px;
+
+    border-radius: 15px;
+
+    background: #f0f0f6;
+
+    color: #555568;
+
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.secondary-btn:hover {
+    background: #e5e5ee;
+}
+
+.button-row {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+}
+
+.confess-btn {
+    font-size: 18px;
+
+    padding: 18px 30px;
+}
+
+
+/* ============================= */
+/* PROGRESS BAR */
+/* ============================= */
+
+.progress {
+    width: 100%;
+
+    height: 14px;
+
+    background: #eeeeF5;
+
+    border-radius: 50px;
+
+    overflow: hidden;
+
+    margin-top: 30px;
+}
+
+.progress-bar {
+    width: 0%;
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+        90deg,
+        #ec5d91,
+        #ff9dbc
+    );
+
+    transition: width 0.15s linear;
+}
+
+.percentage {
+    margin-top: 12px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #9999aa;
+}
+
+
+/* ============================= */
+/* CONFESSION */
+/* ============================= */
+
+.confession-screen {
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    /*
+        Keep scrolling available,
+        but make the scrollbar extremely subtle.
+    */
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(150, 150, 170, 0.35) transparent;
+}
+
+
+/* Chrome / Edge / Safari */
+
+.confession-screen {
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    scrollbar-width: none;
+}
+
+.confession-screen::-webkit-scrollbar {
+    display: none;
+}
+
+.heart-big {
+    font-size: 85px;
+
+    margin-bottom: 10px;
+
+    animation:
+        heartbeat 1.2s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.15);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.1);
+    }
+}
+
+.letter {
+    position: relative;
+
+    text-align: left;
+
+    padding: 28px;
+
+    margin: 25px 0;
+
+    background: #fffafa;
+
+    border: 1px solid #ffe0eb;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 10px 30px rgba(100, 70, 90, 0.08);
+}
+
+.letter::before {
+    content: "💌";
+
+    position: absolute;
+
+    right: 18px;
+    top: -18px;
+
+    font-size: 35px;
+
+    transform: rotate(12deg);
+}
+
+.letter-intro {
+    font-weight: 600;
+
+    margin-bottom: 18px;
+}
+
+#confessionText {
+    color: #555568;
+
+    line-height: 1.8;
+
+    font-size: 16px;
+}
+
+.letter-ending {
+    margin-top: 25px;
+
+    padding-top: 18px;
+
+    border-top: 1px dashed #e8b9c9;
+
+    color: #999;
+
+    font-size: 13px;
+
+    font-style: italic;
+}
+
+.final-message {
+    padding: 18px;
+
+    margin-bottom: 20px;
+
+    border-radius: 15px;
+
+    background: #fff0f5;
+
+    color: #777;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+.final-message strong {
+    display: block;
+
+    color: #ec5d91;
+
+    margin-top: 4px;
+}
+
+.restart-btn {
+    font-size: 13px;
+
+    padding: 12px 18px;
+}
+
+
+/* ============================= */
+/* CONFETTI */
+/* ============================= */
+
+.confetti-piece {
+    position: fixed;
+
+    width: 10px;
+    height: 10px;
+
+    top: -20px;
+
+    z-index: 100;
+
+    animation:
+        confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+
+    0% {
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* ============================= */
+/* RUNNING BUTTON */
+/* ============================= */
+
+.running {
+    position: relative;
+}
+
+
+/* ============================= */
+/* MOBILE */
+/* ============================= */
+
+@media (max-width: 600px) {
+
+    .app {
+        padding: 15px;
+    }
+
+    .screen {
+        padding: 35px 22px;
+
+        border-radius: 25px;
+    }
+
+    .emoji-big {
+        font-size: 60px;
+    }
+
+    h1 {
+        font-size: 42px;
+    }
+
+    h2 {
+        font-size: 30px;
+    }
+
+    .subtitle {
+        font-size: 15px;
+    }
+
+    .button-row {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .button-row button {
+        width: 100%;
+    }
+
+    .letter {
+        padding: 22px;
+    }
+}

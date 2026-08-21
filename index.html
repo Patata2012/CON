@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Important Question 👀</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Floating hearts -->
+    <div id="hearts-container"></div>
+
+    <main class="app">
+
+        <!-- ========================= -->
+        <!-- START SCREEN -->
+        <!-- ========================= -->
+
+        <section class="screen active" id="startScreen">
+
+            <div class="emoji-big">👀</div>
+
+            <h2 class="small-label">ATTENTION PLEASE</h2>
+
+            <h1>
+                I need to tell you
+                <span>something...</span>
+            </h1>
+
+            <button class="primary-btn" id="startBtn">
+                Okay... tell me 😳
+            </button>
+
+            <p class="tiny-text">
+                ⚠️ Proceeding may cause butterflies.   ⚠️
+            </p>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- LOADING SCREEN -->
+        <!-- ========================= -->
+
+        <section class="screen" id="loadingScreen">
+
+            <div class="loading-emoji" id="loadingEmoji">
+                🧠
+            </div>
+
+            <h2 id="loadingTitle">
+                Calculating courage...
+            </h2>
+
+            <p id="loadingText">
+                Please wait while I gather enough bravery.
+            </p>
+
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <p class="percentage" id="percentage">
+                0%
+            </p>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- QUESTION 1 -->
+        <!-- ========================= -->
+
+        <section class="screen" id="questionScreen">
+
+            <div class="question-number">
+                    ONE LAST THING...
+            </div>
+
+            <div class="emoji-big">
+                🤨
+            </div>
+
+            <h2>
+                Okay, before I ruin the peace… are you ready?
+            </h2>
+
+            <div class="button-row">
+
+                <button class="primary-btn" id="readyYes">
+                    Yes 😎
+                </button>
+
+                <button class="secondary-btn" id="readyNo">
+                    No 🏃
+                </button>
+
+            </div>
+
+            <p class="reaction" id="questionReaction"></p>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- QUESTION 3 -->
+        <!-- ========================= -->
+
+        <section class="screen" id="question3Screen">
+
+            <div class="emoji-big">
+                🚨
+            </div>
+
+            <h2>
+                Okay...
+                <span>this is it.</span>
+            </h2>
+
+            <p class="subtitle">
+                There is no turning back now.
+            </p>
+
+            <button class="confess-btn" id="confessBtn">
+                Reveal the secret 💌
+            </button>
+
+            <p class="tiny-text">
+                *dramatic music intensifies*
+            </p>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- CONFESSION -->
+        <!-- ========================= -->
+
+<section class="screen confession-screen" id="confessionScreen">
+
+            <div class="confetti" id="confetti"></div>
+
+            <div class="heart-big">
+                ❤️
+            </div>
+
+            <div class="letter">
+
+                <p class="letter-intro">
+                    Dear Sophia,
+                </p>
+
+                <!-- EDIT YOUR CONFESSION HERE -->
+                <p id="confessionText">
+                    I've been meaning to tell you something for a while...
+                    <br><br>
+                    <p>
+                        I appreciate you for who you are, for the person you show me, and for all the little 
+                        things that make you, you. The more I've gotten to know you, the more I've realized 
+                        that what I feel isn't something I want to simply ignore or pretend is nothing.
+                    </p>
+                    <br>
+                        <p>
+                            I've been thinking about this lately, and I want you to know that my intention isn't 
+                            just to keep talking to you casually. My goal is to love you, to be someone who 
+                            supports you every day, and to build something real with you.
+                        </p>
+                    <br>
+                        <p>This is one of those thoughts and feelings I've been carrying for a long time, 
+                        and I think it's finally time for me to let them out.
+                        </p>
+                    <br>
+                    <p>
+                        I don't know what the future holds, and I don't want to pressure you into anything...
+                    </p>
+                </p>
+
+                <p class="letter-ending">
+
+                </p>
+
+            </div>
+
+            <div class="final-message" id="finalMessage">
+                Whatever happens next...
+                <strong>at least I finally told you.</strong>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
